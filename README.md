@@ -85,3 +85,7 @@ See [LICENSE](LICENSE).
 ## Security scan status
 
 The Checkov job currently reports three baseline findings in the sample Windows VM and subnet modules. The scan remains visible but non-blocking while the lab configuration is being remediated. Treat those findings as open work; do not use this sample as a production landing zone until they are addressed.
+
+## Credential exposure remediation
+
+An earlier workflow revision contained an Azure service-principal secret directly in YAML. The current workflow no longer contains that credential and performs backend-free validation only. Because previous commits may still retain the old value, immediately revoke/rotate that service-principal secret in Microsoft Entra ID, audit its sign-in/activity logs, and consider rewriting Git history before making the repository public. Never reuse the old secret.
