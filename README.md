@@ -81,3 +81,7 @@ This is a pipeline and Terraform module sandbox. Confirm the exact workflow file
 ## License
 
 See [LICENSE](LICENSE).
+
+## Security scan status
+
+The Checkov job currently reports three baseline findings in the sample Windows VM and subnet modules. The scan remains visible but non-blocking while the lab configuration is being remediated. Treat those findings as open work; do not use this sample as a production landing zone until they are addressed.
